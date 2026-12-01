@@ -12,25 +12,18 @@ public class Topping {
     }
 
     //Getters
-    public String getName() {
-        return name;
-    }
+    public String getName() {return name;}
 
-    public String getToppingType() {
-        return toppingType;
-    }
+    public String getToppingType() {return toppingType;}
 
-    public boolean isExtra() {
-        return extra;
-    }
-
+    public boolean isExtra() {return extra;}
 
     @Override
     public String toString() {
         if (extra) {
-            return name + " " + toppingType;
+            return "Extra " + name;
         } else {
-            return name + " " + toppingType;
+            return name;
         }
     }
 }
