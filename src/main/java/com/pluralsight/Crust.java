@@ -1,6 +1,5 @@
 package com.pluralsight;
 
-
 public enum Crust{
     //Fixed Set of Constraints for Customers to Select
     THIN("Thin"),
@@ -9,6 +8,7 @@ public enum Crust{
     CAULIFLOWER("Cauliflower");
         final String displayName;
         Crust(String displayName){
-        this.displayName = displayName;
+
+            this.displayName = displayName;
     }
 }
