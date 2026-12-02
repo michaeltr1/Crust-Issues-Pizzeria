@@ -5,7 +5,7 @@ public class Topping {
     final String toppingType;
     final boolean extra;
 
-    public Topping(String name, String toppingType, boolean extra) {
+    public Topping(String name, boolean extra) {
         this.name = name;
         this.toppingType = toppingType;
         this.extra = extra;
