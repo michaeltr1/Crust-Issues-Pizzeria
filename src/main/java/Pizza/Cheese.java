@@ -1,4 +1,5 @@
-package com.pluralsight;
+package Pizza;
+
 //Apparently my pizza shop charges people extra money for just having cheese on their pizza so adding it here.
 public class Cheese extends Topping {
     public Cheese(String name, boolean extra) {

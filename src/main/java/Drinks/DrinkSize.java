@@ -1,4 +1,4 @@
-package com.pluralsight;
+package Drinks;
 // Tracks 3 Drink Sizes with Prices
 public enum DrinkSize {
     SMALL("Small", 2.00),

@@ -1,6 +1,7 @@
-package com.pluralsight;
+package Pizza;
+
 //For any meat toppings: charge meats size + extra price
-public class Meat extends Topping{
+public class Meat extends Topping {
     public Meat(String name, boolean extra) {
         super(name,extra);
 

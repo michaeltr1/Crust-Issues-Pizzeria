@@ -1,4 +1,4 @@
-package com.pluralsight;
+package Pizza;
 
 public class Topping {
     final String name;

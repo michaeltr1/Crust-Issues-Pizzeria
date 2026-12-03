@@ -1,7 +1,9 @@
-package com.pluralsight;
+package Drinks;
 
 
-    //Tracking sizes and flavors drinks here
+import com.pluralsight.Saleable;
+
+//Tracking sizes and flavors drinks here
     public class Drink implements Saleable {
         //sizes for drinks S, M , L and Flavor
         DrinkSize size;

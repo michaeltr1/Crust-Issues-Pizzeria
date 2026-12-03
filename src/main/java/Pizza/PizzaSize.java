@@ -1,4 +1,4 @@
-package com.pluralsight;
+package Pizza;
 
 public enum PizzaSize {
     //Prices per pizza/per topping with differing sizes
