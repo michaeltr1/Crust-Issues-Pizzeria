@@ -1,18 +1,81 @@
-//TODO: Fix Pizza.java
+
 package com.pluralsight;
 
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class Pizza implements Saleable {
-        String crustType;
-        String size;
+        Crust crustType;
+        PizzaSize size;
         boolean stuffedCrust;
-        //toppings on the pizza
+
+
+        //what cheeses cost here
+        List<Cheese> cheeses = new ArrayList<>();
+
+        double cheeseTotal() {
+                //goes through cheeses
+                return cheeses.stream()
+                        //gets prices
+                        .mapToDouble(cheese -> cheese.getPrice(size))
+                        //grab total for the size from
+                        .sum();
+        }
+
+
+        // For our receipts
+        String cheeseText() {
+                return cheeses.stream() // Goes through the cheese list
+                        .map(cheese -> cheese.toString())
+                        .toList()
+                        .toString();
+        }
+
+        // meat costs
+        List<Meat> meats = new ArrayList<>();
+
+        double meatTotal() {
+                return meats.stream()
+                        .mapToDouble(meat -> meat.getPrice(size))
+                        .sum();
+        }
+
+        String meatText() {
+                return meats.stream()
+                        .map(meat -> meat.toString())
+                        .toList()
+                        .toString();
+        }
+
+        //Toppings
         List<Topping> toppings = new ArrayList<>();
 
-       //returning prices for toppings and sizing
+        double toppingTotal() {
+                return toppings.stream()
+                        .mapToDouble(topping -> topping.getPrice(size))
+                        //adding prrice of all toppings
+                        .sum();
+        }
+        //adding sauces / sides
+        List<String> sauce = new ArrayList<>();
+        List<String> sides = new ArrayList<>();
 
+        //Pizza Prices from PizzaSize
+        @Override
+        public double getPrice() {
+                return size.basePrice;
+        }
+        public String getDescription(){
+                //Descriptions for ingredients to make the pizza show
+                return size.displaySize + " pizza" + ", " + crustType + " crust"
+                        + "\nCheese: "  + cheeseText() + "\nMeats: " + meatText()
+                        + "\nToppings: " + toppings + "\nSauce: "
+                        + sauce + "\nSides: " + sides;
+
+        }
 }
+
+
 
 
