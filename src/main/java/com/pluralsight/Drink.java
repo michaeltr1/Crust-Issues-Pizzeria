@@ -1,6 +1,6 @@
 package com.pluralsight;
 
-public class Drink {
+
     //Tracking sizes and flavors drinks here
     public class Drink implements Saleable {
         //sizes for drinks S, M , L and Flavor
@@ -8,16 +8,17 @@ public class Drink {
         String drinkType;
 
         //Constructors for different drink types
-        public Drink(Drinksize size, String drinkType) {
+        public Drink(DrinkSize size, String drinkType) {
             this.size = size;
             this.drinkType = drinkType;
-        }
 
-        //Receiving price from enum branch
-        @Override
+        }
+        public double getPrice(){
+            return size.price;
+        }
+        //Receiving price from enum branch DrinkSize
         public String getDescription() {
             //grabbing from DrinkSize PS double check this is right variable name before merging
-            return size.displayName + " " + flavor + " drink";
+            return size. + " " + flavor + " drink";
         }
     }
-}

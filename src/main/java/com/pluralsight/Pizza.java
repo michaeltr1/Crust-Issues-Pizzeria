@@ -54,21 +54,22 @@ public class Pizza implements Saleable {
         double toppingTotal() {
                 return toppings.stream()
                         .mapToDouble(topping -> topping.getPrice(size))
-                        //adding prrice of all toppings
+                        //adding price of all toppings
                         .sum();
         }
         //adding sauces / sides
         List<String> sauce = new ArrayList<>();
         List<String> sides = new ArrayList<>();
 
-        //Pizza Prices from PizzaSize
+        //Pizza Prices with all the addons while paying additional for cheese on a pizza
         @Override
         public double getPrice() {
-                return size.basePrice;
+               return size.basePrice + cheeseTotal()
+                        + meatTotal() + toppingTotal();
         }
         public String getDescription(){
                 //Descriptions for ingredients to make the pizza show
-                return size.displaySize + " pizza" + ", " + crustType + " crust"
+                return size.displaySize + " pizza" + ", " + crustType. + " crust"
                         + "\nCheese: "  + cheeseText() + "\nMeats: " + meatText()
                         + "\nToppings: " + toppings + "\nSauce: "
                         + sauce + "\nSides: " + sides;
