@@ -69,7 +69,7 @@ public class Pizza implements Saleable {
         }
         public String getDescription(){
                 //Descriptions for ingredients to make the pizza show
-                return size.displaySize + " pizza" + ", " + crustType. + " crust"
+                return size.displaySize + " pizza" + ", " + crustType + " crust"
                         + "\nCheese: "  + cheeseText() + "\nMeats: " + meatText()
                         + "\nToppings: " + toppings + "\nSauce: "
                         + sauce + "\nSides: " + sides;

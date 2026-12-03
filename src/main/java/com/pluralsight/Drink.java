@@ -19,6 +19,6 @@ package com.pluralsight;
         //Receiving price from enum branch DrinkSize
         public String getDescription() {
             //grabbing from DrinkSize PS double check this is right variable name before merging
-            return size. + " " + flavor + " drink";
+            return size.displaySize + " " + drinkType + " drink";
         }
     }
