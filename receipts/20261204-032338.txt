@@ -1,0 +1,13 @@
+Crust Issues Pizzeria
+
+Order Receipt
+------------------------------
+1. Personal 8" pizza, REGULAR crust
+Cheese: [mozzarella]
+Meats: [pepperoni, pepperoni, Extra sausage, Extra pepperoni]
+Toppings: [onions]
+Sauce: [marinara]
+Sides: []
+$14.25
+------------------------------
+Total Price: $14.25

@@ -62,7 +62,7 @@ public class CustomerTerminal {
                 boolean addingSaleables = true;
                 while (addingSaleables) {
                     System.out.println("\n=====Current Order=====");
-                    System.out.print(order.getSaleables());
+                    System.out.println(order.getSaleables());
                     System.out.println("1: Add Pizza");
                     System.out.println("2: Add Drink");
                     System.out.println("3: Add Garlic Knots");
@@ -75,14 +75,21 @@ public class CustomerTerminal {
                         //adding choices for purchases
                         case 1 -> order.add(selectPizza());
                         case 2 -> order.add(selectDrink());
-                        case 3 -> order.add(selectGarlicKnots());
-                        GarlicKnots garlicKnots = selectGarlicKnots();
-                        //if a negative input for garlic knots
-                        if(garlicKnots != null)
-                            order.add(garlicKnots);
+                        case 3 -> {
+                            GarlicKnots garlicKnots = selectGarlicKnots();
+
+                            //if a negative input for garlic knots
+                            if (garlicKnots != null) {
+                                order.add(garlicKnots);
+                            }
+                        }
+
+
                         case 4 -> addingSaleables = checkout(order);
-                        case 5 -> System.out.println("Order cancelled. ");
-                        addingSaleables = false;
+                        case 5 -> {
+                            System.out.println("Order cancelled. ");
+                            addingSaleables = false;
+                        }
 
                     }
                 }
@@ -295,6 +302,7 @@ public class CustomerTerminal {
             System.out.println("Please enter 0 or a positive number.");
         }
     }
+
     //Checkout Time
     boolean checkout(OrderDetails order) {
         if (order.isEmpty()) {
@@ -310,13 +318,28 @@ public class CustomerTerminal {
         if (choice == 1) {
             //saving receipt of purchases for order
             try {
-                String saveReceiptOrder = RecieptManager.save(order);
+                String saveReceiptOrder = ReceiptInfo.save(order);
+                System.out.println("Receipt saved to: " + saveReceiptOrder);
             } catch (IOException e) {
                 System.out.println("Could not save the reciept: " + e.getMessage());
                 return true;
             }
+
+            return false;
         }
+
+        return true;
+
     }
+
+    public static void main(String[] args) {
+        CustomerTerminal terminal = new CustomerTerminal();
+        terminal.runProgram();
+    }
+}
+
+
+
 
 
 

@@ -1,0 +1,17 @@
+Crust Issues Pizzeria
+
+Order Receipt
+------------------------------
+1. Personal 8" pizza, THIN crust
+Cheese: [goat cheese]
+Meats: [Extra pepperoni, ham]
+Toppings: [Extra onions, mushrooms]
+Sauce: [marinara]
+Sides: [red pepper, parmesan]
+$11.75
+2. Large Thuan's Orange Cream Soda drink
+$3.00
+3. 3 orders of Garlic Knots
+$4.50
+------------------------------
+Total Price: $19.25
