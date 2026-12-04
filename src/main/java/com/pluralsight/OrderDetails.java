@@ -50,6 +50,7 @@ public class OrderDetails {
                 + String.format("Total Price: $%.2f\n", getTotal());
 
     }
+
 }
 
 

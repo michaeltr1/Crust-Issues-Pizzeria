@@ -8,11 +8,11 @@ import Pizza.Meat;
 import Pizza.Cheese;
 import Pizza.Topping;
 
-import java.awt.*;
+import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
 
-//Listing all of the stuff
+//Listing all of the Additions
 //all capital for variables bc they are constants
 public class CustomerTerminal {
     //all the meats
@@ -49,7 +49,6 @@ public class CustomerTerminal {
         System.out.println("            PS: Cheese is extra ");
     }
 
-
     //for user ordering
     public void runProgram() {
         boolean ordering = true;
@@ -57,16 +56,17 @@ public class CustomerTerminal {
             printLogo();
             System.out.println("1: New Order");
             System.out.println("0: Exit");
-            int orderChoice = read.nextInt();
+            int orderChoice = Integer.parseInt(read.nextLine());
             if (orderChoice == 1) {
                 OrderDetails order = new OrderDetails();
                 boolean addingSaleables = true;
                 while (addingSaleables) {
                     System.out.println("\n=====Current Order=====");
+                    System.out.print(order.getSaleables());
                     System.out.println("1: Add Pizza");
                     System.out.println("2: Add Drink");
                     System.out.println("3: Add Garlic Knots");
-                    System.out.println("4: Add Checkout");
+                    System.out.println("4: Checkout");
                     System.out.println("5: Cancel Order");
                     int saleableChoice = read.nextInt();
                     read.nextLine();
@@ -76,12 +76,14 @@ public class CustomerTerminal {
                         case 1 -> order.add(selectPizza());
                         case 2 -> order.add(selectDrink());
                         case 3 -> order.add(selectGarlicKnots());
+                        GarlicKnots garlicKnots = selectGarlicKnots();
+                        //if a negative input for garlic knots
+                        if(garlicKnots != null)
+                            order.add(garlicKnots);
                         case 4 -> addingSaleables = checkout(order);
                         case 5 -> System.out.println("Order cancelled. ");
                         addingSaleables = false;
-                        {
 
-                        }
                     }
                 }
             } else { //exiting order menu
@@ -186,6 +188,7 @@ public class CustomerTerminal {
             }
         }
     }
+
     //adding toppings
     void addRegularToppings(Pizza pizza) {
         boolean addingToppings = true;
@@ -233,23 +236,121 @@ public class CustomerTerminal {
             }
         }
     }
-    //Drink
+
+    //Drinks
     Drink selectDrink() {
+        //customer drinks
         System.out.println("\n--- Add Drink ---");
         System.out.println("\nDrink size:");
+        //shows prices and sizes here
         DrinkSize[] drinkSizes = DrinkSize.values();
         int number = 1;
         for (DrinkSize drinkSize : drinkSizes) {
             System.out.println(number + ": " + drinkSize.displaySize
                     + String.format(" ($%.2f)", drinkSize.price));
             number++;
+
+        }
+        int drinkSizeChoice = read.nextInt();
+        read.nextLine();
+        DrinkSize size = drinkSizes[drinkSizeChoice - 1];
+
+        System.out.println("\nSelect Drink Flavor:");
+        //starts at #1
+        number = 1;
+        for (String flavor : DRINK_FLAVORS) {
+            System.out.println(number + ": " + flavor);
+            number++;
+        }
+        int flavorChoice = read.nextInt();
+        read.nextLine();
+        String drinkType = DRINK_FLAVORS.get(flavorChoice - 1);
+        //added drinks
+        System.out.println("Drink added!");
+        //new drink
+        return new Drink(size, drinkType);
+    }
+
+    // Garlic Knots
+    GarlicKnots selectGarlicKnots() {
+        System.out.println("\n--- Add Garlic Knots ---");
+        while (true) {
+            System.out.println("\nGarlic Knots $1.50");
+            System.out.println("Input # of orders you would like (Ex: 2)");
+            System.out.println("Type 0 to go back");
+
+            int garlicQuantity = read.nextInt();
+            read.nextLine();
+            // Go back if they enter 0
+            if (garlicQuantity == 0) {
+                System.out.println("No Garlic Knots Purchased...");
+                return null;
+            }
+            // Positive # Only
+            if (garlicQuantity > 0) {
+                System.out.println("Garlic Knots Added to Order");
+                return new GarlicKnots(garlicQuantity);
+            }
+            // Tell them if they enter a negative number
+            System.out.println("Please enter 0 or a positive number.");
+        }
+    }
+    //Checkout Time
+    boolean checkout(OrderDetails order) {
+        if (order.isEmpty()) {
+            System.out.println("Please enter something to checkout!");
+            return true;
+        }
+        System.out.println("\n===== CHECKOUT =====");
+        System.out.print(order.getOrders());
+        System.out.println("1: Place Order");
+        System.out.println("0: Cancel Checkout");
+        int choice = read.nextInt();
+        read.nextLine();
+        if (choice == 1) {
+            //saving receipt of purchases for order
+            try {
+                String saveReceiptOrder = RecieptManager.save(order);
+            } catch (IOException e) {
+                System.out.println("Could not save the reciept: " + e.getMessage());
+                return true;
+            }
         }
     }
 
 
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
