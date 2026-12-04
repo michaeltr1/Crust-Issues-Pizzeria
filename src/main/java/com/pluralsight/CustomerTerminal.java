@@ -1,4 +1,6 @@
 package com.pluralsight;
+import Drinks.Drink;
+import Drinks.DrinkSize;
 import Pizza.Pizza;
 import Pizza.Crust;
 import Pizza.PizzaSize;
@@ -6,6 +8,7 @@ import Pizza.Meat;
 import Pizza.Cheese;
 import Pizza.Topping;
 
+import java.awt.*;
 import java.util.List;
 import java.util.Scanner;
 
@@ -74,10 +77,10 @@ public class CustomerTerminal {
                         case 2 -> order.add(selectDrink());
                         case 3 -> order.add(selectGarlicKnots());
                         case 4 -> addingSaleables = checkout(order);
-                        case 5 -> cancelOrder(order);
+                        case 5 -> System.out.println("Order cancelled. ");
+                        addingSaleables = false;
                         {
-                            System.out.println("Order cancelled. ");
-                            addingSaleables = false;
+
                         }
                     }
                 }
@@ -87,6 +90,7 @@ public class CustomerTerminal {
             }
         }
     }
+
     Pizza selectPizza() {
         Pizza pizza = new Pizza();
         System.out.println("\n--- Add Pizza ---");
@@ -109,23 +113,148 @@ public class CustomerTerminal {
         for (PizzaSize size : sizes) {
             System.out.println(number + ": " + size.displaySize);
             number++;
-            int sizeChoice = read.nextInt();
-            read.nextLine();
-            pizza.size = sizes[sizeChoice - 1];
         }
-
-
         int sizeChoice = read.nextInt();
         read.nextLine();
+        pizza.size = sizes[sizeChoice - 1];
 
+        //variables for pizza from meats pizza topping
+        addMeats(pizza);
+        addCheeses(pizza);
+        addRegularToppings(pizza);
+        addChoices("Select sauces:", SAUCES, pizza.sauce);
+        addChoices("Select sides:", SIDES, pizza.sides);
 
+        System.out.println("\nStuffed crust? \n1: Yes \n2: No");
+        int stuffedChoice = read.nextInt();
+        read.nextLine();
+        pizza.stuffedCrust = (stuffedChoice == 1);
 
+        return pizza;
+    }
 
-
-
-
+    void addMeats(Pizza pizza) {
+        boolean addMeats = true;
+        while (addMeats) {
+            System.out.println("\nSelect Meats (Type 0 when done):");
+            int number = 1;
+            for (String meat : MEATS) {
+                System.out.println(number + ": " + meat);
+                number++;
+            }
+            int meatChoice = read.nextInt();
+            read.nextLine();
+            if (meatChoice == 0) {
+                addMeats = false;
+            } else {
+                //extras for meats
+                String name = MEATS.get(meatChoice - 1);
+                System.out.println("Extra " + name + "? 1: Yes  2: No");
+                int extraChoice = read.nextInt();
+                read.nextLine();
+                pizza.meats.add(new Meat(name, extraChoice == 1));
+            }
         }
+    }
+
+    // Adding cheeses to the pizza
+    void addCheeses(Pizza pizza) {
+        // Ask customer till input 0
+        boolean addCheeses = true;
+        while (addCheeses) {
+            System.out.println("\nSelect Cheese (Type 0 when done):");
+            int number = 1;
+            // Display cheeses offered
+            for (String cheese : CHEESES) {
+                System.out.println(number + ": " + cheese);
+                number++;
+            }
+            //picking
+            int cheeseChoice = read.nextInt();
+            read.nextLine();
+            //stopping
+            if (cheeseChoice == 0) {
+                addCheeses = false;
+            } else {
+                String name = CHEESES.get(cheeseChoice - 1);
+                // Extra cheese
+                System.out.println("Extra " + name + "? 1: Yes  2: No");
+                int extraChoice = read.nextInt();
+                read.nextLine();
+                // Add the cheese to the pizza
+                pizza.cheeses.add(new Cheese(name, extraChoice == 1));
+            }
+        }
+    }
+    //adding toppings
+    void addRegularToppings(Pizza pizza) {
+        boolean addingToppings = true;
+        while (addingToppings) {
+            System.out.println("\nSelect Toppings (Type 0 when done):");
+            int number = 1;
+            for (String topping : TOPPINGS) {
+                System.out.println(number + ": " + topping);
+                number++;
+            }
+            int toppingChoice = read.nextInt();
+            read.nextLine();
+            //leave topping choice
+            if (toppingChoice == 0) {
+                addingToppings = false;
+                //extra toppings of blank
+            } else {
+                String name = TOPPINGS.get(toppingChoice - 1);
+                System.out.println("Extra " + name + "? 1: Yes  2: No");
+                int extraChoice = read.nextInt();
+                read.nextLine();
+                boolean extra = extraChoice == 1;
+                pizza.toppings.add(new Topping(name, extraChoice == 1));
+            }
+        }
+    }
+
+
+    // sauces and sides avaiable option shows choices to make and selected shows the picks
+    void addChoices(String menuTitle, List<String> availableOptions, List<String> selectedOptions) {
+        boolean addChoices = true;
+        while (addChoices) {
+            System.out.println("\n" + menuTitle + " (Type 0 when done):");
+            int number = 1;
+            for (String option : availableOptions) {
+                System.out.println(number + ": " + option);
+                number++;
+            }
+            int choice = read.nextInt();
+            read.nextLine();
+            if (choice == 0) {
+                addChoices = false;
+            } else {
+                selectedOptions.add(availableOptions.get(choice - 1));
+            }
+        }
+    }
+    //Drink
+    Drink selectDrink() {
+        System.out.println("\n--- Add Drink ---");
+        System.out.println("\nDrink size:");
+        DrinkSize[] drinkSizes = DrinkSize.values();
+        int number = 1;
+        for (DrinkSize drinkSize : drinkSizes) {
+            System.out.println(number + ": " + drinkSize.displaySize
+                    + String.format(" ($%.2f)", drinkSize.price));
+            number++;
+        }
+    }
+
+
+
+
 }
+
+
+
+
+
 
 
 

@@ -10,11 +10,11 @@ import java.util.List;
 public class Pizza implements Saleable {
         public Crust crustType;
         public PizzaSize size;
-        boolean stuffedCrust;
+        public boolean stuffedCrust;
 
 
         //what cheeses cost here
-        List<Cheese> cheeses = new ArrayList<>();
+        public List<Cheese> cheeses = new ArrayList<>();
 
         double cheeseTotal() {
                 //goes through cheeses
@@ -35,7 +35,7 @@ public class Pizza implements Saleable {
         }
 
         // meat costs
-        List<Meat> meats = new ArrayList<>();
+        public List<Meat> meats = new ArrayList<>();
 
         double meatTotal() {
                 return meats.stream()
@@ -51,7 +51,7 @@ public class Pizza implements Saleable {
         }
 
         //Toppings
-        List<Topping> toppings = new ArrayList<>();
+        public List<Topping> toppings = new ArrayList<>();
 
         double toppingTotal() {
                 return toppings.stream()
@@ -60,8 +60,8 @@ public class Pizza implements Saleable {
                         .sum();
         }
         //adding sauces / sides
-        List<String> sauce = new ArrayList<>();
-        List<String> sides = new ArrayList<>();
+        public List<String> sauce = new ArrayList<>();
+        public List<String> sides = new ArrayList<>();
 
         //Pizza Prices with all the addons while paying additional for cheese on a pizza
         @Override
