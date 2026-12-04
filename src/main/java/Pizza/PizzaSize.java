@@ -7,7 +7,7 @@ public enum PizzaSize {
     MEDIUM("Medium 12\"", 12.00, 2.00, 1.00, 1.50, .60),
     LARGE("Large 16\"", 16.50, 3.00, 1.5, 2.25, .9);
 
-    final String displaySize;
+    public final String displaySize;
     final double basePrice;
     final double meatPrice;
     final double extraMeatPrice;

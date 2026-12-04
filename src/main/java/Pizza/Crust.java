@@ -6,7 +6,7 @@ public enum Crust{
     REGULAR("Regular"),
     THICK("Thick"),
     CAULIFLOWER("Cauliflower");
-        final String displayName;
+        public final String displayName;
         Crust(String displayName){
 
             this.displayName = displayName;

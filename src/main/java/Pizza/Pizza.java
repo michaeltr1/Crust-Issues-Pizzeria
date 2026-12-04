@@ -8,8 +8,8 @@ import java.util.List;
 
 
 public class Pizza implements Saleable {
-        Crust crustType;
-        PizzaSize size;
+        public Crust crustType;
+        public PizzaSize size;
         boolean stuffedCrust;
 
 
