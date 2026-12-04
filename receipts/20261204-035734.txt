@@ -1,0 +1,17 @@
+Crust Issues Pizzeria
+
+Order Receipt
+------------------------------
+1. Medium 12" pizza, THIN crust
+Cheese: [mozzarella]
+Meats: [pepperoni]
+Toppings: []
+Sauce: [marinara]
+Sides: [red pepper, parmesan]
+$15.50
+2. Small Ron's Lemonade drink
+$2.00
+3. 2 orders of Garlic Knots
+$3.00
+------------------------------
+Total Price: $20.50

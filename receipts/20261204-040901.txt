@@ -1,0 +1,8 @@
+Crust Issues Pizzeria
+
+Order Receipt
+------------------------------
+1. Small Ron's Lemonade drink
+$2.00
+------------------------------
+Total Price: $2.00
